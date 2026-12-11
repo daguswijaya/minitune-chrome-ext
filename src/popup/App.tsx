@@ -154,12 +154,13 @@ export default function App() {
           <button className={`icon-button repeat-button ${player.repeatMode !== "off" ? "active" : ""}`} title={`Repeat: ${player.repeatMode}`} onClick={setRepeat}>
             <Repeat size={17} />{player.repeatMode === "one" && <small>1</small>}
           </button>
-          <button className="icon-button transport" title="Previous" onClick={() => command("PREVIOUS")} disabled={!songs.length}><SkipBack size={22} fill="currentColor" /></button>
-          <button className="play-button" title={player.isPlaying ? "Pause" : "Play"} onClick={() => command("TOGGLE")} disabled={!songs.length}>
-            {player.isPlaying ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
-          </button>
-          <button className="icon-button transport" title="Next" onClick={() => command("NEXT")} disabled={!songs.length}><SkipForward size={22} fill="currentColor" /></button>
-          <span className="control-spacer" />
+          <div className="transport-controls">
+            <button className="icon-button transport" title="Previous" onClick={() => command("PREVIOUS")} disabled={!songs.length}><SkipBack size={22} fill="currentColor" /></button>
+            <button className="play-button" title={player.isPlaying ? "Pause" : "Play"} onClick={() => command("TOGGLE")} disabled={!songs.length}>
+              {player.isPlaying ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
+            </button>
+            <button className="icon-button transport" title="Next" onClick={() => command("NEXT")} disabled={!songs.length}><SkipForward size={22} fill="currentColor" /></button>
+          </div>
           <div className="volume-control">
             <button className="icon-button tiny" title="Mute / unmute" onClick={() => setVolume(player.volume > 0 ? 0 : 0.8)}>{player.volume === 0 ? <VolumeX size={17} /> : <Volume2 size={17} />}</button>
             <input aria-label="Volume" type="range" min="0" max="1" step="0.01" value={player.volume} onChange={(e) => setVolume(Number(e.target.value))} />
